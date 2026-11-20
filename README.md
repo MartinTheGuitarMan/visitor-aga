@@ -1,4 +1,4 @@
-# AGA demo
+# visitor-aga
 
 68k assembly for an Amiga A1200 (AGA), built with vasm and run in FS-UAE on macOS.
 
@@ -8,7 +8,7 @@
       System/       ROMs and ADFs (licensed, never commit)
       hd/           the folder FS-UAE mounts as DEV:, build output goes here
       vasm/         vasm source tree, built locally
-      aga-demo/     this repo
+      visitor-aga/     this repo
 
 ## Build and run
 
