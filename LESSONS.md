@@ -28,3 +28,16 @@ Result: solid green, pointer gone, Workbench returns normal after the left butto
 - Pointer gone: the mouse pointer is a sprite, fetched by DMA. No DMA, no sprite.
 - Workbench is frozen, not stopped: no interrupts means no timer tick, so the OS cannot run or repaint. That is why the colour stays.
 - Colour registers are write-only: `COLOR00` cannot be read back, so the old colour could not be saved. We wrote Workbench's grey (`$0aaa`) by hand; step 5 restores properly through the OS.
+
+## Step 3: the Copper (`src/step3_copper.s`)
+
+Result: three colour bands (red, green, blue) with the CPU idle. Verified by Martin 2026-11-27, and he changed the first WAIT to `$8001` himself to get a bigger red band.
+
+- The Copper is a small chip that runs a tiny program of its own, once per screen, in step with the beam. The CPU only sets it up.
+- Two instructions, two 16-bit words each. MOVE: first word = the register's offset from `$dff000` (`$0180` = COLOR00), second word = the value. WAIT: first word = line in the high byte and horizontal position in the low byte, with bit 0 = 1; second word `$fffe` = compare everything.
+- `$ffff,$fffe` is a WAIT that never ends: the end of the list. Always put it last.
+- One byte holds the line, so WAITs reach line `$ff` (255) only. Lines beyond need a special trick (later).
+- The list must sit in chip RAM (the memory the custom chips can reach). `section ...,data_c` puts it there.
+- `COP1LC` (`$dff080`) = where the list starts. A write to `COPJMP1` (`$dff088`) = jump there now.
+- DMA on: `#$8280` = set bit 15 + `DMAEN` (master switch, `$0200`) + `COPEN` (`$0080`). Copper DMA needs both.
+- The OS's own Copper list address comes from `graphics.library` (offset 38 of its base, `gb_copinit`). Save it at the start and write it back to `COP1LC` at the end, or the stripes stay on top of Workbench. Step 5 explains the OS side properly.
