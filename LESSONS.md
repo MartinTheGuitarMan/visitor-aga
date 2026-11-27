@@ -41,3 +41,13 @@ Result: three colour bands (red, green, blue) with the CPU idle. Verified by Mar
 - `COP1LC` (`$dff080`) = where the list starts. A write to `COPJMP1` (`$dff088`) = jump there now.
 - DMA on: `#$8280` = set bit 15 + `DMAEN` (master switch, `$0200`) + `COPEN` (`$0080`). Copper DMA needs both.
 - The OS's own Copper list address comes from `graphics.library` (offset 38 of its base, `gb_copinit`). Save it at the start and write it back to `COP1LC` at the end, or the stripes stay on top of Workbench. Step 5 explains the OS side properly.
+
+## Step 4: moving bands (`src/step4_moving_bands.s`)
+
+Result: the red band's lower edge slides up and down by itself while the CPU only changes one number per frame. Verified by Martin 2026-11-27.
+
+- The Copper list is ordinary memory. Give a word a label (`wait1:`) and the CPU can change it while the Copper runs. The Copper re-reads its list from the top every frame.
+- The high byte of a WAIT's first word is the line, so `move.b d3,wait1` sets the line (the machine is big-endian: the high byte sits at the lower address).
+- Once per frame: wait until the beam is on line 256, do the work, then wait until it has left line 256. Without the second wait the loop runs many times inside the one line.
+- Bounce: a step register (`+1` or `-1`), `add.b`, compare against the limit, `neg.b` flips the step. The test is `cmp.b` for equality, so a step that jumps over the limit never turns around.
+- WAITs in a list must go in increasing line order. The moving WAIT must stay above the next fixed one.
