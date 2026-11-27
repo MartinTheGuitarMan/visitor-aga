@@ -65,6 +65,17 @@ Result: a yellow block on a dark blue screen, drawn by us in memory and shown by
 - The OS owns the screen settings, so the program asks it to let go with `LoadView(NULL)` (`-222`) plus two `WaitTOF` (`-270`), and gives the screen back with `LoadView(old)`. The old view is `gb_ActiView` (offset 34), the OS's Copper list `gb_copinit` (38).
 - Colour registers are `$0180` + 2 per colour: `COLOR01` is `$0182`. The Copper ignores writes below `$40`, so a mistyped register number silently does nothing and the colour is whatever was left over.
 
+## Step 5b: three bitplanes (`src/step5b_three_bitplanes.s`)
+
+Result: eight vertical bars in eight colours (black, red, green, yellow, blue, magenta, cyan, white). Verified by Martin 2026-11-27, who then edited the colours and the bar table.
+
+- With N planes every pixel has N bits, one from each plane. Joined they make a colour number from 0 to 2^N - 1, which picks `COLOR00`, `COLOR01`, and so on. Three planes = 8 colours.
+- `BPLCON0` = `$3200`: the 3 in the top digit is the number of planes ($3000), `$0200` is colour on.
+- The planes sit one after another in chip RAM. The Copper list has one pointer pair per plane (`$00e0`/`$00e2`, `$00e4`/`$00e6`, `$00e8`/`$00ea`), each filled in by the CPU. `addq.l #8,a1` steps to the next pair, `lea PLSIZE(a0),a0` to the next plane.
+- Drawing: a table (`bars`) holds the colour number of each of the 40 byte columns. For each plane the code tests one bit of that number (`btst d1,d0`), turns the flag into `$ff` or 0 (`sne`), and writes the byte.
+- Colour registers are `$0180` + 2 per colour (`COLOR05` = `$018a`). Only the value word is yours to change.
+- Colour 5 is binary `101`: plane 0 and plane 2 have a 1 in that pixel, plane 1 has a 0.
+
 ## Step 5c: 256 colours, 24-bit palette (`src/step5c_256_colours.s`)
 
 Result: a smooth vertical gradient, one colour number per scanline. Verified by Martin 2026-11-27; he also broke the formula on purpose and saw the colours go wrong.
