@@ -64,3 +64,18 @@ Result: a yellow block on a dark blue screen, drawn by us in memory and shown by
 - DMA on: `#$8380` = set + DMAEN + BPLEN (`$0100`) + COPEN.
 - The OS owns the screen settings, so the program asks it to let go with `LoadView(NULL)` (`-222`) plus two `WaitTOF` (`-270`), and gives the screen back with `LoadView(old)`. The old view is `gb_ActiView` (offset 34), the OS's Copper list `gb_copinit` (38).
 - Colour registers are `$0180` + 2 per colour: `COLOR01` is `$0182`. The Copper ignores writes below `$40`, so a mistyped register number silently does nothing and the colour is whatever was left over.
+
+## Step 5c: 256 colours, 24-bit palette (`src/step5c_256_colours.s`)
+
+Result: a smooth vertical gradient, one colour number per scanline. Verified by Martin 2026-11-27; he also broke the formula on purpose and saw the colours go wrong.
+
+- 8 planes = 8 bits per pixel = colour numbers 0..255. `BPLCON0` = `$0210`: for 8 planes bit 4 is set and bits 14-12 are 0 (the plane count is spread over two places).
+- Draw: for plane p and line y, a row is all `$ff` if bit p of y is set, else 0. Then every pixel on line y has colour number y.
+- A colour is 24 bits (8 per channel) but a colour register is 16 bits and only 32 are visible at a time.
+- Bank: `BPLCON3` bits 15-13 choose which bank of 32 colour registers you see or write (8 banks = 256 colours).
+- Two passes per bank: the HIGH 4 bits of each channel first, then set `LOCT` (`$0200` in `BPLCON3`) and write the LOW 4 bits into the same registers.
+- A `$0RGB` word is built with shifts: red `lsl #8`, green `lsl #4`, blue as is, joined with `or`.
+- A wrong register in a formula (`sub.w d0,d2` instead of `d3`) gives a valid but wrong colour; the chips do not complain.
+- Saving the DMA and interrupt state in memory (`olddma`, `oldint`) frees the registers for the palette loops.
+
+Step 5 is complete: a Copper-driven screen, then one bitplane, then eight, then a 24-bit palette.
