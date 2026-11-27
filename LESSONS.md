@@ -51,3 +51,16 @@ Result: the red band's lower edge slides up and down by itself while the CPU onl
 - Once per frame: wait until the beam is on line 256, do the work, then wait until it has left line 256. Without the second wait the loop runs many times inside the one line.
 - Bounce: a step register (`+1` or `-1`), `add.b`, compare against the limit, `neg.b` flips the step. The test is `cmp.b` for equality, so a step that jumps over the limit never turns around.
 - WAITs in a list must go in increasing line order. The moving WAIT must stay above the next fixed one.
+
+## Step 5a: one bitplane (`src/step5a_one_bitplane.s`)
+
+Result: a yellow block on a dark blue screen, drawn by us in memory and shown by the chips on their own. Verified by Martin 2026-11-27; he also experimented with the colours.
+
+- A bitplane is a block of memory where every bit is one pixel. Bit 0 shows colour 0 (`COLOR00`), bit 1 shows colour 1 (`COLOR01`).
+- 320 pixels = 320 bits = 40 bytes per row; 256 rows = 10240 bytes. It must live in chip RAM (`section ...,bss_c`).
+- Draw by writing bytes: `move.b #$ff,(a1)+` sets 8 pixels. `dbf` counts down to -1, so a loop of N passes starts at N-1. Row skip: `lea ROWB-20(a1),a1`.
+- Plane address into the Copper list: `BPL1PTH`/`BPL1PTL` (`$00e0`/`$00e2`), high and low 16 bits. `swap d0` swaps the halves of a register.
+- Setup words in the list: `DDFSTRT`/`DDFSTOP` (fetch start/stop, 320 px wide), `DIWSTRT`/`DIWSTOP` (visible window), `BPLCON0` = `$1200` (1 plane, colour on, lowres), `BPL1MOD` = 0 (rows follow each other).
+- DMA on: `#$8380` = set + DMAEN + BPLEN (`$0100`) + COPEN.
+- The OS owns the screen settings, so the program asks it to let go with `LoadView(NULL)` (`-222`) plus two `WaitTOF` (`-270`), and gives the screen back with `LoadView(old)`. The old view is `gb_ActiView` (offset 34), the OS's Copper list `gb_copinit` (38).
+- Colour registers are `$0180` + 2 per colour: `COLOR01` is `$0182`. The Copper ignores writes below `$40`, so a mistyped register number silently does nothing and the colour is whatever was left over.
