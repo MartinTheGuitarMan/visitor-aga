@@ -20,19 +20,25 @@ and run `DEV:<name>`). Left mouse button exits every program.
 
 `fs-uae.conf` has absolute paths for this machine; adjust them if you move things.
 
-## Milestones
+## The course
 
-| # | File | What it does |
-|---|------|--------------|
-| 1 | src/flasher.s | Raster-synced colour flasher, toolchain smoke test |
-| 2 | src/aga_gradient.s | OS takeover, 8 bitplanes, 24-bit palette, smooth vertical gradient |
-| 3 | src/aga_bars.s | Copper bars in 24-bit colour, no bitplanes, per-frame CPU updates |
+Six steps from a colour flicker to AGA's 64-bit fetch, written for someone new to 68k
+assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 
-## Next (pick one)
+| Step | File in `src/` | What it shows |
+|------|----------------|---------------|
+| 1 | `flasher.s`, `step1_solid_red.s` | Writing to a colour register |
+| 2 | `step2_own_the_machine.s` | Switching the OS off and handing the machine back |
+| 3 | `step3_copper.s` | Colour bands made by the Copper |
+| 4 | `step4_moving_bands.s` | Changing the Copper list once per frame |
+| 5 | `step5a`, `step5b`, `step5c` | One bitplane, three, then eight with a 24-bit palette |
+| 6 | `step6_fmode3.s` | FMODE=3, the 64-bit fetch |
 
-1. FMODE=3 (64-bit fetch) with a proper 8-plane screen and matching DDFSTRT/DDFSTOP.
-2. Sine scroller: font, blitter, cycle counting.
-3. Chunky-to-planar effect (plasma or rotozoomer) on a stock A1200.
+## Demos
 
-Open question: does the copper copy fit in the vblank window, or is the top of the
-screen tearing? If it does, double-buffer the copper list.
+| File | What it does |
+|------|--------------|
+| `src/aga_gradient.s` | OS takeover, 8 bitplanes, 24-bit palette, smooth vertical gradient |
+| `src/aga_bars.s` | Copper bars in 24-bit colour, no bitplanes, per-frame CPU updates |
+
+Kickstart ROM and Workbench disk are not included; bring your own licensed copies.
