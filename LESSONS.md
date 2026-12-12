@@ -100,3 +100,14 @@ Result: 8 shades of upright bars repeated 5 times, inside a white frame on all f
 - `DDFSTRT`/`DDFSTOP` are beam positions where fetching starts and stops on a line. A block is now 64 pixels = `$20` positions, so 320 pixels = 5 blocks: `$38 + 4*$20 = $b8`.
 - On exit, set `FMODE` back to 0 before the OS gets the screen.
 - Experiment (Martin, 2026-12-12): `DDFSTOP` = `$0058` scrambled the picture. Only 2 blocks (16 bytes) are fetched per line, but a row is 40 bytes, so each screen line starts reading where the last one stopped and drifts further out of step.
+
+## Step 7: a sprite (`src/step7_sprite.s`)
+
+Result: a red ball bouncing left and right over the picture. Verified by Martin 2026-12-12.
+
+- A sprite is a small separate picture that the chips lay on top while drawing. Moving it means changing its position; the bitplane is never redrawn.
+- In chip RAM: 2 control words (position), 2 words per line, 2 zero words. One bit from each word gives 0 (see-through) or colour 1..3.
+- 8 sprites, pointers from `SPR0PTH` (`$0120`). Unused ones point to an empty sprite. The Copper list sets the pointers every frame.
+- Sprite 0's colours are `COLOR17`-`COLOR19` (`$01a2`-`$01a6`).
+- `SPREN` (`$0020`) in `DMACON` switches sprite DMA on.
+- The second byte of the first control word is the horizontal position (in steps of 2 pixels), so `move.b d3,ball+1` moves the ball.

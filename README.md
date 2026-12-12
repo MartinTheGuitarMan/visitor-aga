@@ -22,7 +22,7 @@ and run `DEV:<name>`). Left mouse button exits every program.
 
 ## The course
 
-Six steps from a colour flicker to AGA's 64-bit fetch, written for someone new to 68k
+Step by step, from a colour flicker to AGA features, written for someone new to 68k
 assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 
 | Step | File in `src/` | What it shows |
@@ -33,6 +33,7 @@ assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 | 4 | `step4_moving_bands.s` | Changing the Copper list once per frame |
 | 5 | `step5a`, `step5b`, `step5c` | One bitplane, three, then eight with a 24-bit palette |
 | 6 | `step6_fmode3.s` | FMODE=3, the 64-bit fetch |
+| 7 | `step7_sprite.s` | A sprite moving over the picture |
 
 ## Demos
 
