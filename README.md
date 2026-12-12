@@ -40,6 +40,7 @@ assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 | 9 | `step9_fireflies.s` | Eight sprites swirling on sine waves |
 | 10 | `step10_first_light.s` | A 24-bit dawn rising behind the fireflies |
 | 11 | `step11_lake.s` | Hills mirrored in rippling water by the Copper |
+| 12 | `step12_reflections.s` | Sprite reuse: the fireflies reflected in the lake |
 
 ## Demos
 

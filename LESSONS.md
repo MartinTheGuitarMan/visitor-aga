@@ -151,3 +151,11 @@ Result: black hills against the dawn, mirrored in rippling water, fireflies abov
 - A sine wave changes which row each water line reads: the ripple, larger nearer the viewer.
 - The water takes its colours from a darker copy of the dawn table, at the mirrored row.
 - The CPU works after line 303 (PAL), so the water never changes while it is being drawn.
+
+## Step 12: reflections (`src/step12_reflections.s`)
+
+Result: each firefly has a streaked, dimmer twin in the lake. Verified by Martin 2026-12-12.
+
+- Sprite reuse: instead of the two zeros that end a sprite, put a new pair of control words and picture, and the same sprite appears again further down. The second must start below the end of the first, so the fireflies now stay above the water.
+- At the waterline the Copper loads dimmer, bluer sprite colours, which pulse with the originals.
+- Reflection lines past 255 need the ninth bits in the second control word.
