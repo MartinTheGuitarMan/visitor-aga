@@ -134,3 +134,11 @@ Result: eight sprites swirling in a chain over a night sky; the first scene of D
 - Each sprite reads a little later than the one before (`XSTEP`, `YSTEP`), which makes the chain.
 - Each sprite pair has its own 3 colours (`COLOR17`-`19`, `21`-`23`, `25`-`27`, `29`-`31`), so the tail can fade.
 - Pulse (Martin, 2026-12-12: "Much cooler. Gave it depth"): the same table also drives brightness. Every frame the CPU picks one of 11 levels per sprite pair and writes the three colour values into the Copper list (`paircol`). Pairs are `PULSE` apart, so they breathe out of step.
+
+## Step 10: first light (`src/step10_first_light.s`)
+
+Result: the fireflies fly while a 24-bit dawn rises from the bottom. Verified by Martin 2026-12-12.
+
+- The Copper sets `COLOR00` on every line, high nibbles then low (`LOCT` in `BPLCON3`).
+- The dawn is one precomputed column of 512 colours; the screen shows 256. Starting one entry further down each few frames makes it rise (`RISE`).
+- Bug: a bright yellow strip on top. Above the first line set by the list, `COLOR00` still held the last colour of the previous frame (the gold at the bottom). Fix: give the top border the first line's colour (`skytop`).
