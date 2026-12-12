@@ -11,6 +11,7 @@ FLYSIZE equ     40                      ; bytes per firefly sprite: 2 control wo
 
 XSTEP   equ     14                      ; how far apart the fireflies are on the x wave
 YSTEP   equ     22                      ; ... and on the y wave
+PULSE   equ     96                      ; how far apart the pairs are in their glowing
 
 start:
         move.l  4.w,a6
@@ -108,6 +109,25 @@ start:
         add.w   #YSTEP,d5
         dbf     d2,.fly
 
+        ; --- pulse: each pair's glow rises and falls on the same sine table ---
+        lea     paircol,a1              ; the colour moves in the Copper list
+        lea     glow(pc),a0             ; 11 brightness levels, 3 colours each
+        move.w  d3,d4
+        add.w   d4,d4                   ; pulse speed: one breath every 128 frames
+        moveq   #3,d2                   ; 4 pairs; d2 also lifts the head of the chain
+.glow:  and.w   #255,d4
+        moveq   #0,d0
+        move.b  (a2,d4.w),d0
+        lsr.w   #5,d0                   ; 0..255 -> 0..7
+        add.w   d2,d0                   ; 0..10
+        mulu    #6,d0                   ; 3 words = 6 bytes per level
+        move.w  0(a0,d0.w),2(a1)        ; halo
+        move.w  2(a0,d0.w),6(a1)        ; glow
+        move.w  4(a0,d0.w),10(a1)       ; core
+        lea     12(a1),a1               ; the next pair
+        add.w   #PULSE,d4
+        dbf     d2,.glow
+
 .leave:
         move.l  $04(a6),d0              ; wait until the beam has left line 256
         and.l   #$1ff00,d0
@@ -153,6 +173,20 @@ sintab:
         dc.b     37, 40, 42, 44, 47, 49, 52, 54, 57, 59, 62, 65, 67, 70, 73, 76
         dc.b     79, 82, 85, 88, 90, 93, 97,100,103,106,109,112,115,118,121,124
 
+; the glow, from almost out (level 0) to brightest (level 10): halo, glow, core
+glow:
+        dc.w    $0110,$0320,$0541
+        dc.w    $0210,$0430,$0652
+        dc.w    $0210,$0540,$0763
+        dc.w    $0310,$0650,$0874
+        dc.w    $0320,$0760,$0985
+        dc.w    $0420,$0870,$0a96
+        dc.w    $0430,$0970,$0ba7
+        dc.w    $0530,$0a81,$0cb8
+        dc.w    $0640,$0b81,$0dc9
+        dc.w    $0740,$0c92,$0eea
+        dc.w    $0850,$0ea3,$0ffc
+
 gfxname:
         dc.b    "graphics.library",0
         even
@@ -188,7 +222,8 @@ sprptr:
         dc.w    $0138,0,$013a,0
         dc.w    $013c,0,$013e,0
 
-        ; each pair of sprites has its own 3 colours: halo, glow, core. The tail is dimmer.
+        ; each pair of sprites has its own 3 colours: halo, glow, core. The CPU rewrites them every frame.
+paircol:
         dc.w    $01a2,$0530,$01a4,$0c92,$01a6,$0ffc   ; fireflies 0 and 1
         dc.w    $01aa,$0420,$01ac,$0a71,$01ae,$0ee9   ; 2 and 3
         dc.w    $01b2,$0310,$01b4,$0851,$01b6,$0cb6   ; 4 and 5

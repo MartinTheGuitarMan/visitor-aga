@@ -133,3 +133,4 @@ Result: eight sprites swirling in a chain over a night sky; the first scene of D
 - x and y read the same table at different speeds, which draws loops.
 - Each sprite reads a little later than the one before (`XSTEP`, `YSTEP`), which makes the chain.
 - Each sprite pair has its own 3 colours (`COLOR17`-`19`, `21`-`23`, `25`-`27`, `29`-`31`), so the tail can fade.
+- Pulse (Martin, 2026-12-12: "Much cooler. Gave it depth"): the same table also drives brightness. Every frame the CPU picks one of 11 levels per sprite pair and writes the three colour values into the Copper list (`paircol`). Pairs are `PULSE` apart, so they breathe out of step.
