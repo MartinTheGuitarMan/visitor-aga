@@ -2,7 +2,9 @@
 
 Martin's hobby project: 68k assembly demo/intro for an Amiga A1200 (AGA), built with vasm,
 run in FS-UAE on macOS (MacBook Air). Martin founded the Amiga demo group Subspace in 1996
-(handle "Visitor"). He knows the hardware; do not re-explain basics. Tone: dry, technical.
+(handle "Visitor"). Teaching
+sessions: assume zero hardware and 68k knowledge (Martin, 2026-11-21); explain from the ground up
+in small steps. Tone: dry, technical.
 
 ## Environment
 

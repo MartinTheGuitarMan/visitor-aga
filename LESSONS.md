@@ -90,3 +90,12 @@ Result: a smooth vertical gradient, one colour number per scanline. Verified by 
 - Saving the DMA and interrupt state in memory (`olddma`, `oldint`) frees the registers for the palette loops.
 
 Step 5 is complete: a Copper-driven screen, then one bitplane, then eight, then a 24-bit palette.
+
+## Step 6: FMODE=3, the 64-bit fetch (`src/step6_fmode3.s`)
+
+Result: 8 shades of upright bars repeated 5 times, inside a white frame on all four edges. Verified by Martin 2026-12-12.
+
+- `FMODE` (`$01fc`) = 3: the chips fetch each bitplane 64 bits at a time, not 16. The picture can be the same; fewer trips to memory leave more time for the CPU and blitter.
+- Each plane must start at an address divisible by 8, because the wide fetch ignores the lowest 3 bits. Round up: add 7, then `and.l #-8`.
+- `DDFSTRT`/`DDFSTOP` are beam positions where fetching starts and stops on a line. A block is now 64 pixels = `$20` positions, so 320 pixels = 5 blocks: `$38 + 4*$20 = $b8`.
+- On exit, set `FMODE` back to 0 before the OS gets the screen.
