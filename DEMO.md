@@ -23,3 +23,11 @@ Rules: one palette journey from cold blue to warm gold; no hard cuts; the music 
 | 2:10 | Flight over the hills |
 | 3:05 | Sunrise, greetings scroller |
 | 3:45 | End: one last firefly in daylight |
+
+## Classic effects, woven in
+
+| Effect | Where it belongs |
+|---|---|
+| 3D torus | Night: the fireflies gather into a slowly turning ring of light |
+| Tunnel | Mist: flying through cloud towards a glow |
+| Bumpmapping | First light: the low sun rakes across the hills and picks out their relief |
