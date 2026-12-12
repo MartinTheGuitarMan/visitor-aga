@@ -11,3 +11,15 @@ An AGA demo for a stock Amiga 1200. One night turning into dawn.
 | Sunrise | The sun comes up, quiet greetings | Sine scroller |
 
 Rules: one palette journey from cold blue to warm gold; no hard cuts; the music leads.
+
+## Length: a full demo, about 4 minutes (draft timing)
+
+| Time | Scene |
+|---|---|
+| 0:00 | Opening: black, one firefly, title |
+| 0:20 | Night: the swarm gathers |
+| 0:55 | First light over the lake |
+| 1:35 | Mist |
+| 2:10 | Flight over the hills |
+| 3:05 | Sunrise, greetings scroller |
+| 3:45 | End: one last firefly in daylight |
