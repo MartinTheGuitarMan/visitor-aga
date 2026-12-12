@@ -37,6 +37,7 @@ assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 | 8 | `step8_mouse.s` | Steering the sprite with the mouse |
 | 9 | `step9_fireflies.s` | Eight sprites swirling on sine waves |
 | 10 | `step10_first_light.s` | A 24-bit dawn rising behind the fireflies |
+| 11 | `step11_lake.s` | Hills mirrored in rippling water by the Copper |
 
 ## Demos
 
