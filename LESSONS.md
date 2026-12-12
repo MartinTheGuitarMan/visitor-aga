@@ -111,3 +111,4 @@ Result: a red ball bouncing left and right over the picture. Verified by Martin 
 - Sprite 0's colours are `COLOR17`-`COLOR19` (`$01a2`-`$01a6`).
 - `SPREN` (`$0020`) in `DMACON` switches sprite DMA on.
 - The second byte of the first control word is the horizontal position (in steps of 2 pixels), so `move.b d3,ball+1` moves the ball.
+- Experiment (Martin, 2026-12-12): at speed 3 the ball left the screen and came back. The turn test was `cmp.b` + `bne`, true only when exactly on the edge number, and 128 + 3 + 3 ... jumps over 216; a byte wraps from 255 to 0, so the ball returns from the other side. Fix: test "at or past the edge" with `blo` (branch if lower) and `bhi` (branch if higher).

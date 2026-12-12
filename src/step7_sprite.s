@@ -75,7 +75,7 @@ start:
         move.w  #$83a0,$96(a6)          ; DMAEN + BPLEN + COPEN + SPREN (sprite DMA, $0020)
 
         move.w  #$80,d3                 ; d3 = where the ball is (counted in steps of 2 pixels)
-        moveq   #1,d4                   ; d4 = which way it goes (+1 right, -1 left)
+        moveq   #3,d4                   ; d4 = which way it goes (+1 right, -1 left)
 
 .frame:
 .arrive:
@@ -86,10 +86,10 @@ start:
 
         add.b   d4,d3                   ; one step
         cmp.b   #$d8,d3                 ; right edge? turn around
-        bne.s   .notr
+        blo.s   .notr           ; still short of the right edge? carry on
         neg.b   d4
 .notr:  cmp.b   #$40,d3                 ; left edge? turn around
-        bne.s   .notl
+        bhi.s   .notl           ; still short of the left edge? carry on
         neg.b   d4
 .notl:  move.b  d3,ball+1               ; the horizontal position, in the sprite's first control word
 
