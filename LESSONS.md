@@ -99,3 +99,4 @@ Result: 8 shades of upright bars repeated 5 times, inside a white frame on all f
 - Each plane must start at an address divisible by 8, because the wide fetch ignores the lowest 3 bits. Round up: add 7, then `and.l #-8`.
 - `DDFSTRT`/`DDFSTOP` are beam positions where fetching starts and stops on a line. A block is now 64 pixels = `$20` positions, so 320 pixels = 5 blocks: `$38 + 4*$20 = $b8`.
 - On exit, set `FMODE` back to 0 before the OS gets the screen.
+- Experiment (Martin, 2026-12-12): `DDFSTOP` = `$0058` scrambled the picture. Only 2 blocks (16 bytes) are fetched per line, but a row is 40 bytes, so each screen line starts reading where the last one stopped and drifts further out of step.
