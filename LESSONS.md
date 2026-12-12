@@ -123,3 +123,13 @@ Result: the ball follows the mouse. Verified by Martin 2026-12-12.
 - Vertical position: top line in the first control word, bottom line in the second. Lines of 256 and up put their ninth bit in bits 2 (top) and 1 (bottom) of the second word; bit 0 is the odd pixel of x.
 - A short branch (`bne.s`) only reaches about 127 bytes; `bne.w` reaches further.
 - Experiment (Martin, 2026-12-12): swapping the subtraction to `sub.b d1,d5` made the ball run wild: the result lands in the second register, so `d1` still held the raw counter and that was added every frame. Mirroring is done where the movement is applied: `sub.w d1,d3` instead of `add.w`, and then mouse right moves the ball left.
+
+## Step 9: fireflies on sine waves (`src/step9_fireflies.s`)
+
+Result: eight sprites swirling in a chain over a night sky; the first scene of Dawnbringer. Verified by Martin 2026-12-12.
+
+- A sine table is one wave worked out in advance (here 256 values, 0..255). Counting through it gives motion that slows into each turn, with no maths at run time.
+- `move.b (a2,d4.w),d0` reads entry `d4` of the table at `a2`. `and.w #255,d4` wraps to the start.
+- x and y read the same table at different speeds, which draws loops.
+- Each sprite reads a little later than the one before (`XSTEP`, `YSTEP`), which makes the chain.
+- Each sprite pair has its own 3 colours (`COLOR17`-`19`, `21`-`23`, `25`-`27`, `29`-`31`), so the tail can fade.

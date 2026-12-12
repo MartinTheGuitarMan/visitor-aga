@@ -35,6 +35,7 @@ assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 | 6 | `step6_fmode3.s` | FMODE=3, the 64-bit fetch |
 | 7 | `step7_sprite.s` | A sprite moving over the picture |
 | 8 | `step8_mouse.s` | Steering the sprite with the mouse |
+| 9 | `step9_fireflies.s` | Eight sprites swirling on sine waves |
 
 ## Demos
 
