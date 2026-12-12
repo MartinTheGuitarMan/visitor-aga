@@ -112,3 +112,13 @@ Result: a red ball bouncing left and right over the picture. Verified by Martin 
 - `SPREN` (`$0020`) in `DMACON` switches sprite DMA on.
 - The second byte of the first control word is the horizontal position (in steps of 2 pixels), so `move.b d3,ball+1` moves the ball.
 - Experiment (Martin, 2026-12-12): at speed 3 the ball left the screen and came back. The turn test was `cmp.b` + `bne`, true only when exactly on the edge number, and 128 + 3 + 3 ... jumps over 216; a byte wraps from 255 to 0, so the ball returns from the other side. Fix: test "at or past the edge" with `blo` (branch if lower) and `bhi` (branch if higher).
+
+## Step 8: steering with the mouse (`src/step8_mouse.s`)
+
+Result: the ball follows the mouse. Verified by Martin 2026-12-12.
+
+- `JOY0DAT` (`$dff00a`) holds two counters, low byte sideways and high byte up/down. They give movement, not position: the program keeps x and y itself.
+- Once per frame: new counter minus old, with `sub.b`, is right even across the wrap from 255 to 0. `ext.w` widens the result to a word and keeps the sign.
+- Keep the ball on screen by testing "past the edge" and setting it back to the edge.
+- Vertical position: top line in the first control word, bottom line in the second. Lines of 256 and up put their ninth bit in bits 2 (top) and 1 (bottom) of the second word; bit 0 is the odd pixel of x.
+- A short branch (`bne.s`) only reaches about 127 bytes; `bne.w` reaches further.
