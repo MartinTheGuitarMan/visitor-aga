@@ -42,3 +42,7 @@ assembly and the chipset. Each has a short note in [LESSONS.md](LESSONS.md).
 | `src/aga_bars.s` | Copper bars in 24-bit colour, no bitplanes, per-frame CPU updates |
 
 Kickstart ROM and Workbench disk are not included; bring your own licensed copies.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
