@@ -122,3 +122,4 @@ Result: the ball follows the mouse. Verified by Martin 2026-12-12.
 - Keep the ball on screen by testing "past the edge" and setting it back to the edge.
 - Vertical position: top line in the first control word, bottom line in the second. Lines of 256 and up put their ninth bit in bits 2 (top) and 1 (bottom) of the second word; bit 0 is the odd pixel of x.
 - A short branch (`bne.s`) only reaches about 127 bytes; `bne.w` reaches further.
+- Experiment (Martin, 2026-12-12): swapping the subtraction to `sub.b d1,d5` made the ball run wild: the result lands in the second register, so `d1` still held the raw counter and that was added every frame. Mirroring is done where the movement is applied: `sub.w d1,d3` instead of `add.w`, and then mouse right moves the ball left.
