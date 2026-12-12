@@ -15,6 +15,8 @@
     make
     /Applications/FS-UAE.app/Contents/MacOS/fs-uae fs-uae.conf
 
+`make` puts the newest step in `DEV:` and everything older in `DEV:old/`.
+
 In the emulator: boot Workbench, open DEV:, Window > Show > All Files (or use a Shell
 and run `DEV:<name>`). Left mouse button exits every program.
 
